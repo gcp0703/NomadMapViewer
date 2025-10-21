@@ -743,6 +743,7 @@ async function parseLoadedData(data, mapVersion) {
       invokeActiveZooming();
       fitMapToScreen();
       hideLoading(); // Hide loading screen to show the map
+      toggleAssistant(); // Show assistant if enabled
     }
 
     WARN && console.warn(`TOTAL: ${rn((performance.now() - uploadMap.timeStart) / 1000, 2)}s`);
