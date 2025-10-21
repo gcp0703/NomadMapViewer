@@ -287,7 +287,13 @@ async function parseLoadedData(data, mapVersion) {
 
     {
       const biomes = data[3].split("|");
-      biomesData = Biomes.getDefault();
+      // Viewer-only mode: Create biomesData structure from loaded map
+      biomesData = {
+        i: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        iconsDensity: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        icons: [[], [], [], [], [], [], [], [], [], [], [], []],
+        cost: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 150, 200]
+      };
       biomesData.color = biomes[0].split(",");
       biomesData.habitability = biomes[1].split(",").map(h => +h);
       biomesData.name = biomes[2].split(",");
