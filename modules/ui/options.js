@@ -711,27 +711,9 @@ byId("sticked").addEventListener("click", function (event) {
   else if (id === "zoomReset") resetZoom(1000);
 });
 
+// regeneratePrompt() removed for viewer-only mode
 function regeneratePrompt(options) {
-  if (customization)
-    return tip("New map cannot be generated when edit mode is active, please exit the mode and retry", false, "error");
-  const workingTime = (Date.now() - last(mapHistory).created) / 60000; // minutes
-  if (workingTime < 5) return regenerateMap(options);
-
-  alertMessage.innerHTML = /* html */ `Are you sure you want to generate a new map?<br />
-    All unsaved changes made to the current map will be lost`;
-  $("#alert").dialog({
-    resizable: false,
-    title: "Generate new map",
-    buttons: {
-      Cancel: function () {
-        $(this).dialog("close");
-      },
-      Generate: function () {
-        closeDialogs();
-        regenerateMap(options);
-      }
-    }
-  });
+  tip("Map generation is not available in viewer-only mode. Please load an existing .map file.", false, "error");
 }
 
 function showSavePane() {
