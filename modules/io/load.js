@@ -387,7 +387,7 @@ async function parseLoadedData(data, mapVersion) {
 
     {
       reGraph();
-      // Viewer-only mode: Features.markupPack() removed - data loaded from .map file
+      Features.markupPack(); // Required: creates pack.cells.f, pack.cells.t, pack.cells.haven, pack.cells.harbor
       pack.features = JSON.parse(data[12]);
       pack.cultures = JSON.parse(data[13]);
       pack.states = JSON.parse(data[14]);

@@ -273,3 +273,84 @@ function drawElement() {
 - Check Data Model wiki before making structural changes
 - Performance is critical - map generation should complete in ~1 second
 - This is a pure client-side application - no server-side code exists
+
+## Critical Refactoring Guidelines (Added After Viewer-Only Mode Failure)
+
+### NEVER Delete Modules Without Dependency Analysis
+The FMG codebase has **mixed-responsibility modules** where generation and rendering functions are intertwined. Module names are misleading - "*-generator.js" files contain critical rendering functions.
+
+### Required Pre-Deletion Analysis
+Before removing ANY module, you MUST:
+
+1. **Identify ALL module exports:**
+   ```bash
+   grep -A50 "return {" modules/module-name.js | grep -E "^\s+\w+:"
+   ```
+
+2. **Find ALL usage points:**
+   ```bash
+   rg "ModuleName\." --type js -B2 -A2 | tee module-usage.txt
+   # Check for: initialization calls, UI dependencies, renderer dependencies
+   ```
+
+3. **Test with loaded map FIRST:**
+   - Start server: `python3 -m http.server 8000`
+   - Load an existing .map file (NOT generate new)
+   - Verify ALL view modes work
+   - Check browser console for errors
+   - Test editing tools
+
+### Module Architecture Issues
+**Known Problems:**
+- Modules violate Single Responsibility Principle
+- Generation and rendering functions are mixed in same files
+- Examples:
+  - `river-generator.js`: Contains `generate()` AND `getRiverPath()` (rendering)
+  - `military-generator.js`: Contains `generate()` AND `getTotal()` (display)
+  - `biomes.js`: Contains `define()` AND `getDefault()` (initialization)
+
+### Safe Refactoring Pattern
+```javascript
+// STEP 1: Create renderer module with ONLY needed functions
+window.ModuleRenderer = (function() {
+  // Extract ONLY rendering/viewing functions
+  return {renderFunc1, renderFunc2};
+})();
+
+// STEP 2: Update original to delegate
+window.OriginalModule = (function() {
+  const generate = function() { /* generation code */ };
+  // Delegate to renderer
+  const renderFunc1 = ModuleRenderer.renderFunc1;
+  return {generate, renderFunc1};
+})();
+
+// STEP 3: Test extensively
+// STEP 4: Only then remove generation code
+```
+
+### Functions Needed for Viewing (DO NOT REMOVE)
+Critical functions that MUST be preserved for viewer-only mode:
+- `Biomes.getDefault()` - Initialization, not generation
+- `Rivers.addMeandering()`, `Rivers.getRiverPath()` - Rendering
+- `Routes.getPath()` - Rendering
+- `Military.getTotal()` - Display calculations
+- `Names.getNameBases()` - Data structure initialization
+
+### Testing Protocol for Refactoring
+After EACH change:
+1. Clear browser cache
+2. Start HTTP server and wait for full startup
+3. Load a .map file (do NOT generate new map)
+4. Open browser console - must have ZERO errors
+5. Test all view modes: Political, Cultural, Biomes, Heightmap
+6. Click on UI elements: burgs, states, rivers
+7. Test Tools menu functions
+8. Only proceed if ALL tests pass
+
+### Commit Strategy
+- One logical change per commit
+- Test after EVERY commit
+- Use descriptive messages: "Extract river rendering functions from generator"
+- Never commit with console errors present
+
