@@ -326,7 +326,7 @@ function showLoadMapDialog() {
     buttons: {
       "Load Map": function() {
         $(this).dialog("close");
-        uploadMap.click();
+        mapToLoad.click(); // Trigger file picker
       },
       Close: function() {
         $(this).dialog("close");
