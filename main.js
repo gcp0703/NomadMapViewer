@@ -985,13 +985,13 @@ function rankCells() {
 // show map stats on generation complete
 function showStatistics() {
   const heightmap = byId("templateInput").value;
-  const isTemplate = heightmap in heightmapTemplates;
-  const heightmapType = isTemplate ? "template" : "precreated";
+  const isTemplate = typeof heightmapTemplates !== 'undefined' && heightmap in heightmapTemplates;
+  const heightmapType = isTemplate ? "template" : "loaded";
   const isRandomTemplate = isTemplate && !locked("template") ? "random " : "";
 
   const stats = `  Seed: ${seed}
     Canvas size: ${graphWidth}x${graphHeight} px
-    Heightmap: ${heightmap}
+    Heightmap: ${heightmap || "N/A"}
     Template: ${isRandomTemplate}${heightmapType}
     Points: ${grid.points.length}
     Cells: ${pack.cells.i.length}

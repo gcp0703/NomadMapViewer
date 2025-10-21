@@ -1029,7 +1029,7 @@ function editHeightmap(options) {
       body.setAttribute("data-changed", 0);
       body.innerHTML = "";
 
-      const templateString = heightmapTemplates[template]?.template;
+      const templateString = typeof heightmapTemplates !== 'undefined' ? heightmapTemplates[template]?.template : null;
       if (!templateString) return;
 
       const steps = templateString.split("\n");
