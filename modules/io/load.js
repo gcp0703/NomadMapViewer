@@ -737,9 +737,12 @@ async function parseLoadedData(data, mapVersion) {
 
     {
       if (window.restoreDefaultEvents) restoreDefaultEvents();
+      applyLayersPreset(); // Apply saved layers preset
+      drawLayers(); // Draw all map layers
       focusOn(); // based on searchParams focus on point, cell or burg
       invokeActiveZooming();
       fitMapToScreen();
+      hideLoading(); // Hide loading screen to show the map
     }
 
     WARN && console.warn(`TOTAL: ${rn((performance.now() - uploadMap.timeStart) / 1000, 2)}s`);
