@@ -387,7 +387,7 @@ async function parseLoadedData(data, mapVersion) {
 
     {
       reGraph();
-      Features.markupPack();
+      // Viewer-only mode: Features.markupPack() removed - data loaded from .map file
       pack.features = JSON.parse(data[12]);
       pack.cultures = JSON.parse(data[13]);
       pack.states = JSON.parse(data[14]);
@@ -672,8 +672,8 @@ async function parseLoadedData(data, mapVersion) {
 
       pack.routes.forEach(route => {
         if (!route.points || route.points.length < 2) {
-          ERROR && console.error(`[Data integrity] Route ${route.i} has less than 2 points. Removing the route`);
-          Routes.remove(route);
+          ERROR && console.error(`[Data integrity] Route ${route.i} has less than 2 points. Marking as removed`);
+          route.removed = true; // Viewer-only mode: Routes.remove() inlined
         }
       });
 
