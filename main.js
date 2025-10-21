@@ -284,12 +284,7 @@ async function checkLoadParameters() {
     } else showUploadErrorMessage("Map link is not a valid URL", maplink);
   }
 
-  // if there is a seed (user of MFCG provided), generate map for it
-  if (params.get("seed")) {
-    WARN && console.warn("Generate map for seed");
-    await generateMapOnLoad();
-    return;
-  }
+  // seed parameter removed - viewer-only mode
 
   // check if there is a map saved to indexedDB
   if (byId("onloadBehavior").value === "lastSaved") {
@@ -305,9 +300,38 @@ async function checkLoadParameters() {
     }
   }
 
-  // else generate random map
-  WARN && console.warn("Generate random map");
-  generateMapOnLoad();
+  // viewer-only mode: show load map dialog instead of generating
+  WARN && console.warn("Viewer-only mode: showing load map dialog");
+  showLoadMapDialog();
+}
+
+// Show dialog prompting user to load a map file
+function showLoadMapDialog() {
+  alertMessage.innerHTML = /* html */ `
+    <p>Welcome to Fantasy Map Viewer!</p>
+    <p>This is a viewer-only version. Please load an existing .map file to view.</p>
+    <p>You can load a file by:</p>
+    <ul style="text-align: left; margin-left: 2em;">
+      <li>Using the "Load Map" button in the Tools menu</li>
+      <li>Dragging and dropping a .map file onto this window</li>
+    </ul>
+  `;
+
+  $("#alert").dialog({
+    resizable: false,
+    title: "Load Map Required",
+    width: "32em",
+    position: {my: "center", at: "center", of: "svg"},
+    buttons: {
+      "Load Map": function() {
+        $(this).dialog("close");
+        uploadMap.click();
+      },
+      Close: function() {
+        $(this).dialog("close");
+      }
+    }
+  });
 }
 
 async function generateMapOnLoad() {
