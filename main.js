@@ -159,8 +159,9 @@ let notes = [];
 let rulers = new Rulers();
 let customization = 0;
 
-let biomesData = Biomes.getDefault();
-let nameBases = Names.getNameBases(); // cultures-related data
+// Viewer-only mode: These will be populated when loading a map
+let biomesData = {}; // Biomes.getDefault() removed - loaded from .map file
+let nameBases = {}; // Names.getNameBases() removed - loaded from .map file
 
 let color = d3.scaleSequential(d3.interpolateSpectral); // default color scheme
 const lineGen = d3.line().curve(d3.curveBasis); // d3 line generator with default curve interpolation
