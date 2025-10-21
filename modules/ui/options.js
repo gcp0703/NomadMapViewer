@@ -19,7 +19,8 @@ function showOptions(event) {
     optionsTrigger.classList.remove("glow");
   }
 
-  regenerate.style.display = "none";
+  // Viewer-only mode: regenerate button removed
+  if (window.regenerate) regenerate.style.display = "none";
   byId("options").style.display = "block";
   optionsTrigger.style.display = "none";
 
@@ -39,14 +40,16 @@ function toggleOptions(event) {
   else hideOptions(event);
 }
 
-// Toggle "New Map!" pane on hover
+// Toggle "New Map!" pane on hover (viewer-only mode: disabled)
 optionsTrigger.addEventListener("mouseenter", function () {
   if (optionsTrigger.classList.contains("glow")) return;
-  if (byId("options").style.display === "none") regenerate.style.display = "block";
+  // Viewer-only mode: regenerate button removed
+  if (window.regenerate && byId("options").style.display === "none") regenerate.style.display = "block";
 });
 
 collapsible.addEventListener("mouseleave", function () {
-  regenerate.style.display = "none";
+  // Viewer-only mode: regenerate button removed
+  if (window.regenerate) regenerate.style.display = "none";
 });
 
 // Activate options tab on click
