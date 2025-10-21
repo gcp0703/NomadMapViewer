@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Fantasy Map Generator is a client-side JavaScript web application that generates detailed fantasy worlds with countries, cities, rivers, biomes, and cultural elements. The entire application runs in the browser with no backend or build process.
+**Fantasy Map Viewer** (v2.0.0) is a viewer-only version of the Fantasy Map Generator. It is a client-side JavaScript web application that loads and displays fantasy map files (.map format) with full visualization and editing capabilities. **This version does NOT generate new maps** - it only views and edits existing map files. The entire application runs in the browser with no backend or build process.
 
 ## Critical Development Rules
 
@@ -24,10 +24,11 @@ Every code change MUST be validated by:
 1. Starting the HTTP server and waiting for full startup
 2. Opening `http://localhost:8000` in browser
 3. Opening browser developer console to check for errors
-4. Clicking the "►" button to open menu and generate a new map
-5. **CRITICAL**: Verify map generates with countries, cities, roads, and geographic features
-6. Test UI: click "Layers" button, verify layer controls work
-7. Test regeneration: click "New Map!" button, verify new map generates
+4. **CRITICAL**: Load an existing .map file (either have one ready or use drag-and-drop)
+5. **CRITICAL**: Verify map displays correctly with all features visible
+6. Test UI: click "►" button to open menu, then "Layers" button, verify layer controls work
+7. Test visualization: switch between layer presets (Political, Cultural, Biomes, etc.)
+8. Test export: verify map can be exported to PNG/SVG
 
 **Known non-critical errors**: Google Analytics and external font loading failures are normal (blocked external resources)
 
@@ -64,21 +65,20 @@ Two primary data structures hold all map data:
   - `pack.provinces` - administrative subdivisions
   - `pack.rivers` - river network
 
-### Map Generation Pipeline
-The `generate()` function in `main.js:616` orchestrates map generation:
-1. **Grid Generation**: Create Voronoi mesh
-2. **Heightmap**: Generate terrain via `HeightmapGenerator.generate()`
-3. **Features**: Mark ocean/land, add lakes
-4. **Climate**: Calculate temperatures and precipitation
-5. **Repack**: Convert grid to pack structure
-6. **Rivers**: Generate river network via `Rivers.generate()`
-7. **Biomes**: Define climate zones via `Biomes.define()`
-8. **Cultures**: Generate and expand cultures
-9. **States**: Create countries via `BurgsAndStates.generate()`
-10. **Routes**: Generate roads/trails via `Routes.generate()`
-11. **Religions**: Generate religions
-12. **Provinces**: Create administrative subdivisions
-13. **Military/Markers/Zones**: Add gameplay elements
+### Viewer-Only Mode (v2.0.0)
+**IMPORTANT**: This version has NO map generation capability. All generation functions and modules have been removed:
+- `generate()` function - REMOVED
+- `generateMapOnLoad()` - REMOVED
+- `generatePrecipitation()` - REMOVED
+- `regenerateMap()` - REMOVED
+- All generator modules (heightmap, cultures, states, rivers, etc.) - REMOVED
+
+The application now:
+1. Shows a "Load Map" dialog on startup
+2. Loads existing .map files via file picker or drag-and-drop
+3. Displays loaded maps with all visualization layers
+4. Allows editing and adding elements to loaded maps
+5. Exports maps to various formats
 
 ### Directory Structure
 

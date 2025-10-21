@@ -13,11 +13,11 @@
  * Example: 1.102.2 -> Major version 1, Minor version 102, Patch version 2
  */
 
-const VERSION = "1.108.12";
+const VERSION = "2.0.0"; // Viewer-only mode - removed all generation functionality
 if (parseMapVersion(VERSION) !== VERSION) alert("versioning.js: Invalid format or parsing function");
 
 {
-  document.title += " v" + VERSION;
+  document.title += " v" + VERSION + " (Viewer Only)";
   const loadingScreenVersion = document.getElementById("versionText");
   if (loadingScreenVersion) loadingScreenVersion.innerText = `v${VERSION}`;
 
@@ -32,23 +32,18 @@ if (parseMapVersion(VERSION) !== VERSION) alert("versioning.js: Invalid format o
     const discord = "https://discordapp.com/invite/X7E84HU";
     const patreon = "https://www.patreon.com/azgaar";
 
-    alertMessage.innerHTML = /* html */ `The Fantasy Map Generator is updated up to version <strong>${VERSION}</strong>. This version is compatible with <a href="${changelog}" target="_blank">previous versions</a>, loaded save files will be auto-updated.
+    alertMessage.innerHTML = /* html */ `Fantasy Map Viewer version <strong>${VERSION}</strong> - This is a viewer-only version.
       ${storedVersion ? "<span>Click on OK and then reload the page to fetch fresh code.</span>" : ""}
 
       <ul>
-        <strong>Latest changes:</strong>
-        <li>Ability to set custom image as Marker or Regiment icon</li>
-        <li>Submap and Transform tools rework</li>
-        <li>Azgaar Bot to answer questions and provide help</li>
-        <li>Labels: ability to set letter spacing</li>
-        <li>Zones performance improvement</li>
-        <li>Notes Editor: on-demand AI text generation</li>
-        <li>New style preset: Dark Seas</li>
-        <li>New routes generation algorithm</li>
-        <li>Routes overview tool</li>
-        <li>Configurable longitude</li>
-        <li>Preview villages map</li>
-        <li>Ability to render ocean heightmap</li>
+        <strong>Version 2.0.0 - Viewer-Only Mode:</strong>
+        <li><strong>Removed all map generation functionality</strong></li>
+        <li>Load and view existing .map files only</li>
+        <li>All visualization layers preserved (Political, Cultural, Biomes, etc.)</li>
+        <li>All editing tools for loaded maps still available</li>
+        <li>All export formats still functional (PNG, SVG, PDF, etc.)</li>
+        <li>3D view and style customization preserved</li>
+        <li>Manual element addition (burgs, markers, labels, etc.) still works</li>
       </ul>
 
       <p>Join our <a href="${discord}" target="_blank">Discord server</a> and <a href="${reddit}" target="_blank">Reddit community</a> to ask questions, share maps, discuss the Generator and Worlbuilding, report bugs and propose new features.</p>
