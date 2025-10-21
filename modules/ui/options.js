@@ -526,8 +526,9 @@ function applyStoredOptions() {
     mapHeightInput.value = window.innerHeight;
   }
 
+  // Viewer-only mode: Skip heightmap template initialization
   const heightmapId = stored("template");
-  if (heightmapId) {
+  if (heightmapId && typeof heightmapTemplates !== 'undefined') {
     const name = heightmapTemplates[heightmapId]?.name || precreatedHeightmaps[heightmapId]?.name || heightmapId;
     applyOption(byId("templateInput"), heightmapId, name);
   }
@@ -618,8 +619,9 @@ function randomizeOptions() {
   generateEra();
 }
 
-// select heightmap template pseudo-randomly
+// Viewer-only mode: randomizeHeightmapTemplate disabled
 function randomizeHeightmapTemplate() {
+  if (typeof heightmapTemplates === 'undefined') return;
   const templates = {};
   for (const key in heightmapTemplates) {
     templates[key] = heightmapTemplates[key].probability || 0;
