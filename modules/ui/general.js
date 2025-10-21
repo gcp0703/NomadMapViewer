@@ -3,6 +3,7 @@
 
 window.addEventListener("resize", function (e) {
   if (stored("mapWidth") && stored("mapHeight")) return;
+  if (typeof svgWidth === 'undefined') return; // Wait for main.js to initialize
   mapWidthInput.value = window.innerWidth;
   mapHeightInput.value = window.innerHeight;
   fitMapToScreen();
