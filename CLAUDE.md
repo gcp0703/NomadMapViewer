@@ -353,4 +353,4 @@ After EACH change:
 - Test after EVERY commit
 - Use descriptive messages: "Extract river rendering functions from generator"
 - Never commit with console errors present
-
+- this is only a viewer and not for map generation.
